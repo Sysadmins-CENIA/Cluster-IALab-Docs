@@ -40,11 +40,11 @@ El archivo `uv.lock` fija las versiones exactas de todas tus dependencias. Súbe
 
 ## PyTorch con GPU: NVIDIA (CUDA) y AMD (ROCm)
 
-Los clústeres tienen GPUs de **dos fabricantes**, y PyTorch se instala distinto para cada uno:
+El clúster tiene GPUs de **dos fabricantes**, y PyTorch se instala distinto para cada uno:
 
 | Fabricante | Tecnología | Nodos (GPU) |
 |------------|------------|-------------|
-| NVIDIA     | CUDA       | ventress (RTX 2080 SUPER), scylla (GTX 1080 Ti y RTX 2080 Ti), hydra (TITAN RTX), yodaxico (GTX 1080 Ti), llaima (A40), lascar y ranokau (A100), peteroa (H100) |
+| NVIDIA     | CUDA       | ventress (RTX 2080 SUPER), scylla (GTX 1080 Ti y RTX 2080 Ti), hydra (TITAN RTX), yodaxico (GTX 1080 Ti), llaima (A40) |
 | AMD        | ROCm       | antuco (Instinct MI210) |
 
 !!! warning "Un entorno de PyTorch sirve para un solo fabricante"
@@ -65,7 +65,7 @@ uv pip install torch torchvision --torch-backend=rocm7.2
 ```
 
 !!! note "¿Por qué no `--torch-backend=auto`?"
-    `auto` detecta el driver del nodo donde instalas, no la GPU donde vas a correr. En los nodos con GTX 1080 Ti (scylla, yodaxico) elige CUDA 13, que **ya no soporta esas GPUs**, y el entorno falla al usarlas. `cu126` es compatible con todas las GPUs NVIDIA de los clústeres.
+    `auto` detecta el driver del nodo donde instalas, no la GPU donde vas a correr. En los nodos con GTX 1080 Ti (scylla, yodaxico) elige CUDA 13, que **ya no soporta esas GPUs**, y el entorno falla al usarlas. `cu126` es compatible con todas las GPUs NVIDIA del clúster.
 
 PyTorch con ROCm usa la misma API que con CUDA: en tu código sigues escribiendo `torch.cuda.is_available()` y `device="cuda"`, y funciona sobre la GPU AMD.
 
