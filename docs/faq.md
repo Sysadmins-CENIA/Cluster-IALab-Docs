@@ -77,7 +77,7 @@ Esta sección contiene soluciones rápidas a los errores, advertencias e inconve
 **`Invalid partition name` / `Invalid qos`**
 
 * **Causa:** Estás apuntando a una cola inexistente o no tienes permisos sobre ella.
-* **Solución:** Verifica el nombre de la partición con `#SBATCH --partition=ialab-low`.
+* **Solución:** Verifica el nombre de la partición (ej. `#SBATCH --partition=ialab`) y que la QoS y el account correspondan a esa partición (ej. `--account=ialab --qos=regular-ialab`). Revisa las combinaciones válidas en [Políticas de SLURM](instructions-and-guides/slurm_policies.md).
 
 ### Exit Code 137: Trabajo cancelado inesperadamente (OOM Killer)
 
@@ -140,14 +140,14 @@ Esta sección contiene soluciones rápidas a los errores, advertencias e inconve
 * **Causa:** El directorio `workspace` se monta vía NFS desde los nodos de cómputo hacia los headnodes, por lo que su ruta cambia según desde dónde lo mires.
 * **Solución:** Verifica la ruta correcta según dónde estés parado:
 
-    Dentro de un nodo de cómputo (ej. Ahsoka, en un `srun` interactivo), usa la variable de entorno `$WORKSPACE`, que apunta a:
+    Dentro de un nodo de cómputo (ej. Hydra, en un `srun` interactivo), usa la variable de entorno `$WORKSPACE`, que apunta a:
     ```
     /workspace1/$PI/$USER
     ```
 
     Desde el headnode (Kraken), esta variable **no existe**; debes usar la ruta completa:
     ```
-    /workspaces/ahsoka-workspace1/$PI/$USER
+    /workspaces/hydra-workspace1/$PI/$USER
     ```
 
     Si no encuentras tu subcarpeta en ninguna de las dos rutas, envía un ticket a [soporte@cenia.cl](mailto:soporte@cenia.cl) solicitando su creación.

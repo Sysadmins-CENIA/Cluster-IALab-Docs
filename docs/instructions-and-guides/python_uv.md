@@ -107,9 +107,9 @@ Prepara el entorno **antes** de enviar el trabajo (en Kraken o en una sesión `s
 ```bash
 #!/bin/bash
 #SBATCH --job-name=entrenamiento       # Nombre del trabajo
-#SBATCH --partition=ialab-low          # Partición del clúster
-#SBATCH --account=default-account      # Account del clúster
-#SBATCH --qos=regular                  # Cola de trabajo (regular o debug)
+#SBATCH --partition=ialab         # Partición: varía según tu pertenencia (ialab, cenia o general)
+#SBATCH --account=ialab           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=regular-ialab       # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 #SBATCH --gres=gpu:1                   # 1 GPU
 #SBATCH --comment="Entrenamiento del modelo X"  # Breve descripción del experimento
 #SBATCH --output=slurm/logs/%x_%j.log  # Log (%x=nombre del trabajo, %j=ID del trabajo)
@@ -117,6 +117,9 @@ Prepara el entorno **antes** de enviar el trabajo (en Kraken o en una sesión `s
 cd ~/miproyecto
 uv run --frozen python train.py        # usa exactamente lo que está en uv.lock
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 `--frozen` evita que `uv` vuelva a resolver dependencias dentro del trabajo: usa exactamente las versiones de `uv.lock`.
 
@@ -132,9 +135,9 @@ Ejemplo para la GPU AMD de antuco, con el entorno de ROCm:
 ```bash
 #!/bin/bash
 #SBATCH --job-name=entrenamiento-rocm  # Nombre del trabajo
-#SBATCH --partition=ialab-high         # Partición donde está antuco
-#SBATCH --account=default-account      # Account del clúster
-#SBATCH --qos=regular                  # Cola de trabajo
+#SBATCH --partition=cenia         # Partición: varía según tu pertenencia (ialab, cenia o general) — aquí, nodos CENIA (antuco)
+#SBATCH --account=cenia           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=regular-cenia       # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 #SBATCH --nodelist=antuco              # Nodo con GPU AMD
 #SBATCH --gres=gpu:mi210:1             # 1 GPU AMD Instinct MI210
 #SBATCH --comment="Entrenamiento del modelo X en ROCm"  # Breve descripción del experimento
@@ -144,6 +147,9 @@ unset CUDA_VISIBLE_DEVICES             # necesario en antuco (ver arriba)
 source ~/envs/miproy-rocm/bin/activate
 python train.py
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 ## Cuidar tu cuota
 

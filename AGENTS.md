@@ -2,7 +2,7 @@
 
 ## Project description
 
-Documentation site for the **IALab Cluster** at CENIA (Centro Nacional de Inteligencia Artificial — Chile). Covers the main cluster technical information, onboarding, storage, SLURM usage, SSH access, cluster policies, and FAQs for cluster users.
+Documentation site for the **IALab Cluster**. Covers the main cluster technical information, onboarding, storage, SLURM usage, SSH access, cluster policies, and FAQs for cluster users.
 
 ## Technologies
 

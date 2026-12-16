@@ -54,9 +54,9 @@ Puedes acceder a ellos remotamente desde kraken en el directorio `/workspaces`
 
 Los workspaces de cada nodo se pueden identificar como `/workspaces/<nodo>-workspaceN`
 
-Por ejemplo, si la ruta de un workspace en kraken es `/workspaces/ahsoka-workspace1`
+Por ejemplo, si la ruta de un workspace en kraken es `/workspaces/hydra-workspace1`
 
-Su ruta local en el nodo ahsoka sería `/workspace1`
+Su ruta local en el nodo hydra sería `/workspace1`
 
 **Importante:** Una vez que termines de usar un workspace, ya sea porque terminaste de entrenar un modelo, un experimento, magíster o doctorado es TU responsabilidad eliminar los datos y liberar el espacio utilizado.
 
@@ -101,7 +101,6 @@ scratch     -              341.17 KB   500.00 GB   500.00 GB   0.00%
 
 Filesystem  Host                Used       Quota        Free   Use %
 ------------------------------------------------------------------------
-workspace1  ahsoka          11.37 GB   200.00 GB   188.63 GB   5.69%
 workspace1  antuco           4.00 KB   200.00 GB   200.00 GB   0.00%
 workspace1  hydra           72.80 GB   200.00 GB   127.20 GB  36.40%
 workspace1  llaima          67.29 GB   200.00 GB   132.71 GB  33.65%
