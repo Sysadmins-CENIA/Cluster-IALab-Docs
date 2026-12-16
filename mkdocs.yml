@@ -14,10 +14,12 @@ nav:
     - SLURM: instructions-and-guides/slurm.md
     - Ejemplos de SLURM: instructions-and-guides/slurm_examples.md
     - Monitoreo y eficiencia de trabajos: instructions-and-guides/job_monitoring.md
+    - Asistentes de IA (Claude, Codex…): instructions-and-guides/ai_assistants.md
     - Servidor de Notebooks (Jupyter): instructions-and-guides/notebook.md
     - Compartir datos usando ACL: instructions-and-guides/acl.md
   - Solicitudes:
     - Solicitud de Recursos Adicionales: additional_resources.md
+    - Políticas de Recursos Adicionales: additional_resources_policy.md
   - Noticias:
     - Historial de Noticias: novedades.md
   - Otros:
