@@ -19,6 +19,7 @@ nav:
     - Compartir datos usando ACL: instructions-and-guides/acl.md
   - Solicitudes:
     - Solicitud de Recursos Adicionales: additional_resources.md
+    - Políticas de Recursos Adicionales: additional_resources_policy.md
   - Noticias:
     - Historial de Noticias: novedades.md
   - Otros:

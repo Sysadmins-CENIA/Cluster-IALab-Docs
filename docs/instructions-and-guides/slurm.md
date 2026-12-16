@@ -48,7 +48,7 @@ Existe documentación para cada comando en la página oficial de *SLURM*. Alguno
 | `serror <jobid>` | Ver errores de un job | — |
 | `stail <jobid>` | Ver salida estándar de un job | — |
 | `sacct -u $USER` | Ver historial de trabajos | [link](https://slurm.schedmd.com/sacct.html) |
-| `seff <jobid>` | Ver eficiencia de CPU y memoria de un trabajo terminado | [link](#monitoreo-y-eficiencia-de-tus-trabajos) |
+| `seff <jobid>` | Ver eficiencia de CPU y memoria de un trabajo terminado | [link](job_monitoring.md) |
 | `sshare` | Ver asignación de FairShare | [link](https://slurm.schedmd.com/sshare.html) |
 | `sprio` | Ver prioridad de jobs | [link](https://slurm.schedmd.com/sprio.html) |
 
