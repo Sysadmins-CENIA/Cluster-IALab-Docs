@@ -64,6 +64,20 @@ En el clúster se han definido las siguientes colas de trabajo:
 
 **NOTA:** La cola de trabajo `reserved` no está asignada por defecto a ningún usuario ni account. Esta se utiliza en casos donde se requiera reservar uno o más nodos completos mediante las [Reservations](https://slurm.schedmd.com/reservations.html) de Slurm, y su acceso es gestionado por el equipo de administración según las necesidades de los usuarios.
 
+### Uso de nodos de otra entidad (sobrecupo)
+
+Cada entidad tiene acceso preferente a sus propios nodos, pero cuando hay recursos libres en los nodos de otra entidad puedes usarlos "en sobrecupo". A cambio, tu trabajo puede ser desalojado (re-encolado) si llega un usuario de la entidad dueña.
+
+| **Tu afiliación** | **Nodos propios**<br>(uso preferente) | **Nodos en sobrecupo**<br>(si están libres) | **Partición / QoS para sobrecupo** | **¿Pueden desalojarte?** |
+| ----------------- | ------------------------------------- | ------------------------------------------- | ---------------------------------- | ------------------------ |
+| IALab             | hydra, scylla, ventress, yodaxico     | antuco, llaima                              | `general` / `regular-all`          | Sí, cualquier trabajo de otra QoS (tras 2 h de protección) |
+| CENIA             | antuco, llaima                        | hydra, scylla, ventress, yodaxico           | `general` / `regular-all`          | Sí, cualquier trabajo de otra QoS (tras 2 h de protección) |
+| Otra afiliación   | —                                     | Todos                                       | `general` / `regular-all`          | Sí, cualquier trabajo de otra QoS (tras 2 h de protección) |
+
+**Ejemplo:** eres de IALab y los nodos IALab están llenos, pero `llaima` tiene GPUs libres. Envías tu trabajo con `--partition=general --qos=regular-all` y empieza a correr en `llaima`. Tres horas después, un usuario CENIA envía un trabajo con `regular-cenia`: Slurm re-encola el tuyo, que volverá a empezar desde 0 cuando haya espacio.
+
+!!! tip "Usa checkpoints"
+    Como un trabajo en sobrecupo puede reiniciarse desde 0, guarda checkpoints periódicos para no perder progreso.
 
 ## Accounts
 
