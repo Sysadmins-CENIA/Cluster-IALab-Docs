@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cluster.cenia.cl/instructions-and-guides/python_uv/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Entornos de Python con uv - Cluster IALab</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/extra.css" rel="stylesheet" />
+        <link href="../../stylesheets/layout.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Entornos de Python con uv";
+        var mkdocs_page_input_path = "instructions-and-guides/python_uv.md";
+        var mkdocs_page_url = "/instructions-and-guides/python_uv/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cluster IALab">
+  <meta property="og:title" content="Entornos de Python con uv · Cluster IALab">
+  <meta property="og:description" content="Documentación técnica del Clúster IALab de CENIA // DCC UC">
+  <meta property="og:url" content="https://cluster.cenia.cl/instructions-and-guides/python_uv/">
+  <meta property="og:image" content="https://cluster.cenia.cl/img/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluster IALab">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Entornos de Python con uv · Cluster IALab">
+  <meta name="twitter:description" content="Documentación técnica del Clúster IALab de CENIA // DCC UC">
+  <meta name="twitter:image" content="https://cluster.cenia.cl/img/social-card.png">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Cluster IALab
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Introducción</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Información y Políticas</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../onboarding/">Primeros Pasos / Registro</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../hardware/">Hardware del Clúster</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../storage/">Almacenamiento</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../usage_policy/">Política de Uso</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slurm_policies/">Políticas de SLURM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Instrucciones y Guías</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../ssh/">SSH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slurm/">SLURM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slurm_examples/">Ejemplos de SLURM</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Entornos de Python con uv</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#opcion-1-igual-que-con-pip-pero-mas-rapido">Opción 1: igual que con pip, pero más rápido</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#opcion-2-recomendada-proyecto-con-dependencias-fijadas">Opción 2 (recomendada): proyecto con dependencias fijadas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pytorch-con-gpu-nvidia-cuda-y-amd-rocm">PyTorch con GPU: NVIDIA (CUDA) y AMD (ROCm)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#proyectos-uv-add-con-pytorch-para-nvidia">Proyectos (uv add) con PyTorch para NVIDIA</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#usar-la-gpu-amd-de-antuco">Usar la GPU AMD de antuco</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#usar-uv-en-un-trabajo-de-slurm">Usar uv en un trabajo de SLURM</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cuidar-tu-cuota">Cuidar tu cuota</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#errores-comunes">Errores comunes</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../job_monitoring/">Monitoreo y eficiencia de trabajos</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai_assistants/">Asistentes de IA (Claude, Codex…)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../notebook/">Servidor de Notebooks (Jupyter)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../acl/">Compartir datos usando ACL</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Solicitudes</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../additional_resources/">Solicitud de Recursos Adicionales</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../additional_resources_policy/">Políticas de Recursos Adicionales</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Noticias</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../novedades/">Historial de Noticias</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Otros</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../compute_grants/">Recursos de cómputo adicionales</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://sysadminscenia.grafana.net/public-dashboards/8208a7202e7d4bd3ad6ed793a5286a7a">Monitoreo de Recursos 🔗</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Cluster IALab</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Instrucciones y Guías</li>
+      <li class="breadcrumb-item active">Entornos de Python con uv</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="entornos-de-python-con-uv">Entornos de Python con uv</h1>
+<p><a href="https://docs.astral.sh/uv/">uv</a> es un gestor de paquetes y entornos de Python. Reemplaza a <code>pip</code> y <code>venv</code>, es mucho más rápido y <strong>ocupa menos espacio de tu cuota</strong>: cada paquete se guarda una sola vez en tu caché (<code>~/.cache/uv</code>) y tus entornos lo enlazan en vez de copiarlo. Si tienes tres entornos con PyTorch, PyTorch ocupa espacio una sola vez.</p>
+<p><code>uv</code> ya está instalado en Kraken y en todos los nodos de cómputo, no necesitas instalarlo. Puedes comprobarlo con:</p>
+<pre><code class="language-bash">uv --version
+</code></pre>
+<p>Tus entornos y la caché de <code>uv</code> viven en tu <strong>home</strong>, que es el mismo en todos los nodos. Por eso, un entorno que creas en Kraken funciona en cualquier nodo de cómputo.</p>
+<div class="admonition note">
+<p class="admonition-title">pip y venv siguen funcionando</p>
+<p>No necesitas migrar nada de lo que ya tienes. <code>uv</code> es una alternativa que puedes empezar a usar en tus próximos proyectos.</p>
+</div>
+<h2 id="opcion-1-igual-que-con-pip-pero-mas-rapido">Opción 1: igual que con pip, pero más rápido</h2>
+<p>Si ya trabajas con <code>venv</code> y <code>pip</code>, solo antepón <code>uv</code> a los comandos que conoces:</p>
+<table>
+<thead>
+<tr>
+<th>Antes (pip + venv)</th>
+<th>Con uv</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -m venv ~/envs/miproy</code></td>
+<td><code>uv venv ~/envs/miproy --python 3.12</code></td>
+</tr>
+<tr>
+<td><code>source ~/envs/miproy/bin/activate</code></td>
+<td><code>source ~/envs/miproy/bin/activate</code></td>
+</tr>
+<tr>
+<td><code>pip install numpy pandas</code></td>
+<td><code>uv pip install numpy pandas</code></td>
+</tr>
+<tr>
+<td><code>pip install -r requirements.txt</code></td>
+<td><code>uv pip install -r requirements.txt</code></td>
+</tr>
+<tr>
+<td><code>pip freeze &gt; requirements.txt</code></td>
+<td><code>uv pip freeze &gt; requirements.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Si la versión de Python que pides no está disponible, <code>uv</code> la descarga automáticamente a tu home (unos 100 MB por versión).</p>
+<h2 id="opcion-2-recomendada-proyecto-con-dependencias-fijadas">Opción 2 (recomendada): proyecto con dependencias fijadas</h2>
+<pre><code class="language-bash">uv init miproyecto --python 3.12     # crea la carpeta y su pyproject.toml
+cd miproyecto
+uv add torch numpy                   # agrega dependencias y genera uv.lock
+uv run python train.py               # corre dentro del entorno (.venv) del proyecto
+</code></pre>
+<p>El archivo <code>uv.lock</code> fija las versiones exactas de todas tus dependencias. Súbelo a git junto con tu código: cualquier compañero (o cualquier nodo) reproduce exactamente el mismo entorno con <code>uv sync</code>.</p>
+<h2 id="pytorch-con-gpu-nvidia-cuda-y-amd-rocm">PyTorch con GPU: NVIDIA (CUDA) y AMD (ROCm)</h2>
+<p>El clúster tiene GPUs de <strong>dos fabricantes</strong>, y PyTorch se instala distinto para cada uno:</p>
+<table>
+<thead>
+<tr>
+<th>Fabricante</th>
+<th>Tecnología</th>
+<th>Nodos (GPU)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA</td>
+<td>CUDA</td>
+<td>ventress (RTX 2080 SUPER), scylla (GTX 1080 Ti y RTX 2080 Ti), hydra (TITAN RTX), yodaxico (GTX 1080 Ti), llaima (A40)</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>ROCm</td>
+<td>antuco (Instinct MI210)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Un entorno de PyTorch sirve para un solo fabricante</p>
+<p>Un entorno instalado para CUDA no usa las GPUs de antuco, y uno instalado para ROCm no usa las GPUs NVIDIA. Si trabajas en ambos tipos de nodo, crea <strong>un entorno para cada uno</strong> (por ejemplo <code>~/envs/miproy-cuda</code> y <code>~/envs/miproy-rocm</code>).</p>
+</div>
+<p>Indica siempre el backend de forma explícita con <code>--torch-backend</code>. Así no necesitas estar en un nodo con GPU para instalar (puedes hacerlo desde Kraken) y el entorno funciona en todos los nodos de ese fabricante:</p>
+<pre><code class="language-bash"># NVIDIA: cu126 funciona en todas las GPUs NVIDIA del clúster, incluidas las GTX 1080 Ti
+uv venv ~/envs/miproy-cuda --python 3.12
+source ~/envs/miproy-cuda/bin/activate
+uv pip install torch torchvision --torch-backend=cu126
+
+# AMD (antuco): ROCm 7.2, la versión instalada en el nodo
+uv venv ~/envs/miproy-rocm --python 3.12
+source ~/envs/miproy-rocm/bin/activate
+uv pip install torch torchvision --torch-backend=rocm7.2
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué no <code>--torch-backend=auto</code>?</p>
+<p><code>auto</code> detecta el driver del nodo donde instalas, no la GPU donde vas a correr. En los nodos con GTX 1080 Ti (scylla, yodaxico) elige CUDA 13, que <strong>ya no soporta esas GPUs</strong>, y el entorno falla al usarlas. <code>cu126</code> es compatible con todas las GPUs NVIDIA del clúster.</p>
+</div>
+<p>PyTorch con ROCm usa la misma API que con CUDA: en tu código sigues escribiendo <code>torch.cuda.is_available()</code> y <code>device="cuda"</code>, y funciona sobre la GPU AMD.</p>
+<h3 id="proyectos-uv-add-con-pytorch-para-nvidia">Proyectos (<code>uv add</code>) con PyTorch para NVIDIA</h3>
+<p><code>--torch-backend</code> solo existe en <code>uv pip</code>. En un proyecto (opción 2), indica en tu <code>pyproject.toml</code> de dónde sacar PyTorch:</p>
+<pre><code class="language-toml">[[tool.uv.index]]
+name = &quot;pytorch-cu126&quot;
+url = &quot;https://download.pytorch.org/whl/cu126&quot;
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = &quot;pytorch-cu126&quot; }]
+torchvision = [{ index = &quot;pytorch-cu126&quot; }]
+</code></pre>
+<p>Después agrega las dependencias como siempre: <code>uv add torch torchvision</code>.</p>
+<p>Para antuco (ROCm) usa la opción 1 (<code>uv venv</code> + <code>uv pip install --torch-backend=rocm7.2</code>): los paquetes de PyTorch para ROCm solo se publican para Linux y <code>uv lock</code> no logra resolverlos en un proyecto.</p>
+<h3 id="usar-la-gpu-amd-de-antuco">Usar la GPU AMD de antuco</h3>
+<p>En antuco, antes de ejecutar tu código, quita la variable <code>CUDA_VISIBLE_DEVICES</code>. SLURM la deja vacía en ese nodo y PyTorch con ROCm la interpreta como "ninguna GPU disponible" (<code>torch.cuda.is_available()</code> devuelve <code>False</code>):</p>
+<pre><code class="language-bash">unset CUDA_VISIBLE_DEVICES
+python -c &quot;import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))&quot;
+# True AMD Instinct MI210
+</code></pre>
+<p>Inclúyelo también en tus scripts de <code>sbatch</code> para antuco (ver ejemplo más abajo).</p>
+<h2 id="usar-uv-en-un-trabajo-de-slurm">Usar uv en un trabajo de SLURM</h2>
+<p>Prepara el entorno <strong>antes</strong> de enviar el trabajo (en Kraken o en una sesión <code>srun --pty</code>). En el script solo lo ejecutas:</p>
+<pre><code class="language-bash">#!/bin/bash
+#SBATCH --job-name=entrenamiento       # Nombre del trabajo
+#SBATCH --partition=ialab-low          # Partición del clúster
+#SBATCH --account=default-account      # Account del clúster
+#SBATCH --qos=regular                  # Cola de trabajo (regular o debug)
+#SBATCH --gres=gpu:1                   # 1 GPU
+#SBATCH --comment=&quot;Entrenamiento del modelo X&quot;  # Breve descripción del experimento
+#SBATCH --output=slurm/logs/%x_%j.log  # Log (%x=nombre del trabajo, %j=ID del trabajo)
+
+cd ~/miproyecto
+uv run --frozen python train.py        # usa exactamente lo que está en uv.lock
+</code></pre>
+<p><code>--frozen</code> evita que <code>uv</code> vuelva a resolver dependencias dentro del trabajo: usa exactamente las versiones de <code>uv.lock</code>.</p>
+<p>Si usas la opción 1, activa el entorno como siempre dentro del script:</p>
+<pre><code class="language-bash">source ~/envs/miproy/bin/activate
+python train.py
+</code></pre>
+<p>Ejemplo para la GPU AMD de antuco, con el entorno de ROCm:</p>
+<pre><code class="language-bash">#!/bin/bash
+#SBATCH --job-name=entrenamiento-rocm  # Nombre del trabajo
+#SBATCH --partition=ialab-high         # Partición donde está antuco
+#SBATCH --account=default-account      # Account del clúster
+#SBATCH --qos=regular                  # Cola de trabajo
+#SBATCH --nodelist=antuco              # Nodo con GPU AMD
+#SBATCH --gres=gpu:mi210:1             # 1 GPU AMD Instinct MI210
+#SBATCH --comment=&quot;Entrenamiento del modelo X en ROCm&quot;  # Breve descripción del experimento
+#SBATCH --output=slurm/logs/%x_%j.log  # Log (%x=nombre del trabajo, %j=ID del trabajo)
+
+unset CUDA_VISIBLE_DEVICES             # necesario en antuco (ver arriba)
+source ~/envs/miproy-rocm/bin/activate
+python train.py
+</code></pre>
+<h2 id="cuidar-tu-cuota">Cuidar tu cuota</h2>
+<p>La caché de <code>uv</code> vive en tu home y cuenta para tu cuota de 50 GB. Revisa tu uso con <code>cluster-quota</code> (ver <a href="../../storage/">Almacenamiento</a>) y libera espacio cuando lo necesites:</p>
+<pre><code class="language-bash">du -sh ~/.cache/uv   # cuánto ocupa tu caché
+uv cache prune       # borra lo que ningún entorno usa (seguro, hazlo seguido)
+uv cache clean       # vacía la caché completa (tus entornos se rearman con uv sync)
+</code></pre>
+<p>Para borrar un entorno que ya no usas, elimina su carpeta: <code>rm -rf ~/envs/miproy</code> o la carpeta <code>.venv</code> del proyecto.</p>
+<h2 id="errores-comunes">Errores comunes</h2>
+<ul>
+<li><strong><code>ModuleNotFoundError</code> en el trabajo</strong>: ejecutaste <code>python</code> sin activar el entorno. Usa <code>uv run python ...</code> o activa el entorno en el script.</li>
+<li><strong><code>Disk quota exceeded</code></strong>: ejecuta <code>uv cache prune</code>; si no basta, <code>uv cache clean</code> y borra entornos que ya no uses.</li>
+<li><strong><code>torch.cuda.is_available()</code> devuelve <code>False</code> en antuco</strong>: falta <code>unset CUDA_VISIBLE_DEVICES</code>, o el entorno se instaló para CUDA en vez de ROCm (revisa con <code>python -c "import torch; print(torch.__version__)"</code>: debe terminar en <code>+rocm7.2</code>).</li>
+<li><strong><code>no kernel image is available for execution on the device</code> en una GTX 1080 Ti</strong>: el entorno se instaló con CUDA 13 (por ejemplo con <code>--torch-backend=auto</code>). Reinstala con <code>uv pip install torch torchvision --torch-backend=cu126</code>.</li>
+<li><strong><code>Waiting to acquire lock</code></strong>: otro proceso tuyo está usando la caché (por ejemplo, otro trabajo instalando paquetes). Es normal: <code>uv</code> espera a que termine y continúa.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../slurm_examples/" class="btn btn-neutral float-left" title="Ejemplos de SLURM"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../job_monitoring/" class="btn btn-neutral float-right" title="Monitoreo y eficiencia de trabajos">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../slurm_examples/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../job_monitoring/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/toc.js"></script>
+      <script src="../../javascripts/search.js"></script>
+      <script src="../../javascripts/news.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/open_in_new_tab.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

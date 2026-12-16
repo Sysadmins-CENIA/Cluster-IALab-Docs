@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cluster.cenia.cl/instructions-and-guides/ai_assistants/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Asistentes de IA (Claude, Codex…) - Cluster IALab</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/extra.css" rel="stylesheet" />
+        <link href="../../stylesheets/layout.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Asistentes de IA (Claude, Codex\u2026)";
+        var mkdocs_page_input_path = "instructions-and-guides/ai_assistants.md";
+        var mkdocs_page_url = "/instructions-and-guides/ai_assistants/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cluster IALab">
+  <meta property="og:title" content="Asistentes de IA (Claude, Codex…) · Cluster IALab">
+  <meta property="og:description" content="Documentación técnica del Clúster IALab de CENIA // DCC UC">
+  <meta property="og:url" content="https://cluster.cenia.cl/instructions-and-guides/ai_assistants/">
+  <meta property="og:image" content="https://cluster.cenia.cl/img/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluster IALab">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Asistentes de IA (Claude, Codex…) · Cluster IALab">
+  <meta name="twitter:description" content="Documentación técnica del Clúster IALab de CENIA // DCC UC">
+  <meta name="twitter:image" content="https://cluster.cenia.cl/img/social-card.png">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Cluster IALab
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Introducción</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Información y Políticas</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../onboarding/">Primeros Pasos / Registro</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../hardware/">Hardware del Clúster</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../storage/">Almacenamiento</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../usage_policy/">Política de Uso</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slurm_policies/">Políticas de SLURM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Instrucciones y Guías</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../ssh/">SSH</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slurm/">SLURM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slurm_examples/">Ejemplos de SLURM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../python_uv/">Entornos de Python con uv</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../job_monitoring/">Monitoreo y eficiencia de trabajos</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Asistentes de IA (Claude, Codex…)</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#como-usarlo">Cómo usarlo</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#que-hacer-y-que-evitar">Qué hacer y qué evitar</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#que-pasa-si-no-se-cumple">Qué pasa si no se cumple</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#la-skill-cluster-ialab">La skill cluster-ialab</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#instalar-claude-code">Instalar Claude Code</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#enlaces">Enlaces</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../notebook/">Servidor de Notebooks (Jupyter)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../acl/">Compartir datos usando ACL</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Solicitudes</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../additional_resources/">Solicitud de Recursos Adicionales</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../additional_resources_policy/">Políticas de Recursos Adicionales</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Noticias</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../novedades/">Historial de Noticias</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Otros</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../compute_grants/">Recursos de cómputo adicionales</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://sysadminscenia.grafana.net/public-dashboards/8208a7202e7d4bd3ad6ed793a5286a7a">Monitoreo de Recursos 🔗</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Cluster IALab</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Instrucciones y Guías</li>
+      <li class="breadcrumb-item active">Asistentes de IA (Claude, Codex…)</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="asistentes-de-ia-en-el-cluster-claude-code-codex">Asistentes de IA en el clúster (Claude Code, Codex…)</h1>
+<p>Puedes usar asistentes de programación con IA, como Claude Code u OpenAI Codex, para trabajar en el clúster. Esta página explica cómo hacerlo <strong>sin afectar a los demás usuarios</strong>: dónde correr el asistente, qué evitar y qué cuidados tener con tus datos. Las reglas valen para cualquier asistente y cualquier lenguaje; los ejemplos usan Claude Code y Python.</p>
+<h2 id="como-usarlo">Cómo usarlo</h2>
+<p>El asistente se usa <strong>dentro de un trabajo de SLURM</strong>, no directamente en Kraken. Kraken es el nodo de entrada: sirve para editar, enviar trabajos y revisar su estado, no para ejecutar procesos (ver <a href="../../usage_policy/">Política de Uso</a>).</p>
+<p><strong>1. Abre una sesión.</strong> Desde Kraken, abre una sesión interactiva acotada:</p>
+<pre><code class="language-bash">srun --account=default-account --partition=ialab-low --qos=regular \
+     --time=02:00:00 --cpus-per-task=2 --mem=8G \
+     --comment=&quot;Sesión con asistente para &lt;tu proyecto&gt;&quot; --pty bash
+</code></pre>
+<p>Cuando la sesión se abra (el prompt cambia al nombre del nodo), inicia el asistente:</p>
+<pre><code class="language-bash">claude
+</code></pre>
+<p>Si usas VS Code, conéctalo a un nodo de cómputo como se explica en la <a href="../../faq/">FAQ</a> y abre el asistente directamente en esa terminal. Si ya estás en un nodo, no abras otro <code>srun</code>: los comandos se ejecutan directamente ahí.</p>
+<p>En <code>ialab-low</code>, los 4 CPU y 20 GB por GPU que menciona <a href="../slurm_policies/">Políticas de SLURM</a> son <strong>valores por defecto</strong>: una sesión sin GPU funciona si pides <code>--cpus-per-task</code> y <code>--mem</code> explícitamente (máximo 80 GB por nodo).</p>
+<p><strong>2. No pidas GPU para la sesión</strong> si solo vas a escribir código, revisar logs o preparar scripts. Si necesitas probar algo con GPU, cierra la sesión (<code>exit</code>) y abre una nueva con <code>--gres=gpu:1</code>; no mantengas dos sesiones a la vez.</p>
+<p><strong>3. Envía los procesos largos con <code>sbatch</code></strong> (ver <a href="../slurm/">SLURM</a>); no los corras dentro de la sesión interactiva.</p>
+<p><strong>4. Al terminar, cierra la sesión</strong> con <code>exit</code> para liberar los recursos.</p>
+<p>Cuando corras <code>srun</code> o <code>sbatch</code>, hazlo según nuestras <a href="../slurm_policies/">Políticas de SLURM</a>: ahí están las particiones, las QoS, los tiempos y el <code>--comment</code> obligatorio.</p>
+<h2 id="que-hacer-y-que-evitar">Qué hacer y qué evitar</h2>
+<p>Las filas marcadas con <strong>(política)</strong> son reglas del clúster y su incumplimiento tiene consecuencias. El resto son buenas prácticas.</p>
+<table>
+<thead>
+<tr>
+<th>Evita</th>
+<th>Por qué</th>
+<th>En su lugar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir el asistente en Kraken o dejar que ejecute procesos ahí <strong>(política)</strong></td>
+<td>Kraken es compartido por todos; los procesos pesados fuera de SLURM se eliminan sin aviso y se penalizan</td>
+<td>Abre una sesión con <code>srun</code> y lanza el asistente dentro</td>
+</tr>
+<tr>
+<td>Dejar que el asistente lea, o pegarle, datos personales, sensibles o de convenios (pacientes, RUT, encuestas…)</td>
+<td>Todo lo que el asistente lee se envía a un proveedor externo, fuera del clúster. Los asistentes abren archivos por su cuenta, sin que se los muestres</td>
+<td>No le pidas que abra esos archivos y rechaza el permiso si intenta leerlos. Trabaja con el código, el esquema o muestras pequeñas y sintéticas; ante la duda, consulta a tu supervisor</td>
+</tr>
+<tr>
+<td>Pegar contraseñas, tokens o claves en la conversación, en nombres de trabajos o en <code>--comment</code></td>
+<td>Salen del clúster, o los ven otros usuarios con <code>squeue</code>, <code>sacct</code> y <code>ps</code></td>
+<td>Variables de entorno o archivos con permisos <code>600</code></td>
+</tr>
+<tr>
+<td>Usar el asistente para buscar vulnerabilidades, escalar privilegios o sondear el sistema</td>
+<td>Pone en riesgo el clúster y los datos de todos</td>
+<td>No lo hagas. Si encuentras un problema de seguridad, avisa a soporte</td>
+</tr>
+<tr>
+<td>Dejar que el asistente borre o mueva archivos sin revisar antes</td>
+<td>Workspace no tiene respaldo, y recuperar el resto depende de soporte</td>
+<td>Revisa qué va a borrar antes de aceptar</td>
+</tr>
+<tr>
+<td>Enviar el script que genera el asistente sin revisarlo</td>
+<td>Puede equivocarse de cuenta, partición, QoS o tiempo</td>
+<td>Revisa esos valores; el <a href="../job_monitoring/">monitoreo de trabajos</a> te ayuda a ajustar recursos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="que-pasa-si-no-se-cumple">Qué pasa si no se cumple</h2>
+<p>No hay reglas especiales para el uso de asistentes: lo que haga el asistente con tu cuenta es tu responsabilidad, y aplica la <a href="../../usage_policy/">Política de Uso</a> del clúster. En particular, correr procesos fuera de SLURM y no respetar las reglas de almacenamiento tienen penalizaciones.</p>
+<h2 id="la-skill-cluster-ialab">La skill cluster-ialab</h2>
+<p>Para Claude Code existe una <em>skill</em> (un conjunto de instrucciones) llamada <code>cluster-ialab</code>, que le enseña cómo funciona este clúster: particiones, QoS, almacenamiento, comandos propios y estas mismas reglas. Con ella, Claude escribe scripts que ya cumplen las políticas (por ejemplo, incluye <code>--comment</code> y la QoS correcta) y te avisa antes de que rompas una regla.</p>
+<p>No necesitas instalarla: los administradores la instalan una sola vez en Kraken y queda disponible para todos los usuarios. Para comprobar si ya está activa, escribe <code>/skills</code> dentro de Claude Code y busca <code>cluster-ialab</code>. La skill te ayuda a cumplir las reglas, pero no reemplaza leer esta documentación.</p>
+<h2 id="instalar-claude-code">Instalar Claude Code</h2>
+<p><strong>1. Instala Claude Code</strong> en tu home, dentro de una sesión <code>srun</code> (ver <a href="#como-usarlo">Cómo usarlo</a>):</p>
+<pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>Queda en <code>~/.local/bin/claude</code>. Como tu home es el mismo en todos los nodos, basta con instalarlo una vez.</p>
+<p><strong>2. Inicia sesión.</strong> Ejecuta <code>claude</code> y, cuando te pida iniciar sesión, abre el enlace que muestra en el navegador de tu computador y pega el código de vuelta en la terminal. Cada usuario usa su propia cuenta.</p>
+<p><strong>3. Ten en cuenta la cuota.</strong> Claude Code guarda su configuración y su historial en <code>~/.claude</code>, que cuenta para tu cuota de 50 GB.</p>
+<h2 id="enlaces">Enlaces</h2>
+<ul>
+<li><a href="../../usage_policy/">Política de Uso</a></li>
+<li><a href="../slurm_policies/">Políticas de SLURM</a></li>
+<li><a href="../slurm/">SLURM</a></li>
+<li><a href="../../storage/">Almacenamiento</a></li>
+<li><a href="../acl/">Compartir datos usando ACL</a></li>
+<li><a href="../job_monitoring/">Monitoreo y eficiencia de trabajos</a></li>
+<li><a href="../../faq/">FAQ</a></li>
+<li>Soporte: <a href="mailto:soporte@cenia.cl">soporte@cenia.cl</a></li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../job_monitoring/" class="btn btn-neutral float-left" title="Monitoreo y eficiencia de trabajos"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../notebook/" class="btn btn-neutral float-right" title="Servidor de Notebooks (Jupyter)">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../job_monitoring/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../notebook/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/toc.js"></script>
+      <script src="../../javascripts/search.js"></script>
+      <script src="../../javascripts/news.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/open_in_new_tab.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
