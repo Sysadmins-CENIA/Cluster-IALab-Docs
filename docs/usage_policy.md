@@ -10,7 +10,7 @@
 - Cada cuenta creada en el cluster estará asociada a un investigador/profesor de aquí en adelante Supervisor. Una vez por semestre se enviará al Supervisor asociado una lista con las cuentas asociadas a él para verificar si deben seguir vigentes por el próximo semestre.
 - Existirá un plazo de 14 días para responder. Si en ese plazo no hay respuestas, todas las cuentas asociadas al Supervisor serán bloqueadas hasta recibir la respuesta del status de cada una de las cuentas.
 - No pueden haber cuentas que no estén asociadas a un Supervisor.
-- Sólo pueden ser Supervisores: investigadores de CENIA, profesores del DCC UC y administradores del Cluster.
+- Sólo pueden ser Supervisores: investigadores de CENIA, profesores del IALab y administradores del Cluster.
 
 # Responsabilidades de los Supervisores
 

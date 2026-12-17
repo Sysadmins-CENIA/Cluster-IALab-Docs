@@ -24,9 +24,9 @@ Las directivas `#SBATCH` al inicio del archivo definen los recursos y la configu
 #SBATCH --time=0-00:05:00           # Tiempo límite d-hrs:min:sec
 #SBATCH --output=test_%j.log        # Nombre del output (%j se reemplaza por el ID del trabajo)
 #SBATCH --error=test_%j.err         # Output de errores (opcional)
-#SBATCH --partition=ialab-low       # Partición del clúster
-#SBATCH --account=default-account   # Account del clúster
-#SBATCH --qos=regular               # Cola de trabajo del clúster (puede ser regular o debug, según necesidad)
+#SBATCH --partition=ialab         # Partición: varía según tu pertenencia (ialab, cenia o general)
+#SBATCH --account=ialab           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=regular-ialab       # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 pwd; hostname; date
 
 echo "Corriendo un programa de python en un solo CPU core"
@@ -36,6 +36,9 @@ python main.py
 echo "Finished with job $SLURM_JOBID"
 date
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 ## Array
 
@@ -56,15 +59,18 @@ Aquí partimos del ejemplo de "Un proceso", pero la misma técnica aplica a cual
 #SBATCH --time=0-00:05:00                 # Tiempo límite d-hrs:min:sec
 #SBATCH --output=results/array_%A-%a.log  # Output (%A se reemplaza por el ID del trabajo maestro, %a se reemplaza por el índice del arreglo)
 #SBATCH --array=1-100%10                  # 100 procesos, 10 simultáneos
-#SBATCH --partition=ialab-low             # Partición del clúster
-#SBATCH --account=default-account   # Account del clúster
-#SBATCH --qos=regular               # Cola de trabajo del clúster (puede ser regular o debug, según necesidad)
+#SBATCH --partition=ialab         # Partición: varía según tu pertenencia (ialab, cenia o general)
+#SBATCH --account=ialab           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=regular-ialab       # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 pwd; hostname; date
 
 python main.py $SLURM_ARRAY_TASK_ID
 
 date
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 ## GPU
 
@@ -84,9 +90,9 @@ El siguiente script reserva 2 GPUs (`--gres=gpu:2`) y ejecuta `python main.py`. 
 #SBATCH --mem-per-cpu=2000mb         # Memoria por proceso
 #SBATCH --mail-type=END,FAIL         # Enviar eventos al mail (NONE, BEGIN, END, FAIL, ALL)
 #SBATCH --mail-user=usuario@uc.cl    # El mail del usuario
-#SBATCH --partition=ialab-low        # Partición del clúster
-#SBATCH --account=default-account   # Account del clúster
-#SBATCH --qos=regular               # Cola de trabajo del clúster (puede ser regular o debug, según necesidad)
+#SBATCH --partition=ialab         # Partición: varía según tu pertenencia (ialab, cenia o general)
+#SBATCH --account=ialab           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=regular-ialab       # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 #SBATCH --gres=gpu:2                 # Usar 2 GPUs (se pueden usar N GPUs de marca específica de la manera --gres=gpu:marca:N)
 date;hostname;pwd
 
@@ -94,3 +100,6 @@ srun --gres=gpu:2 -n 2 python main.py
 
 date
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).

@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1                     # Correr una sola tarea
 #SBATCH --cpus-per-task=4              # Número de CPUs (threads) para el notebook
 #SBATCH --mem=8gb                      # Memoria reservada para el trabajo
-#SBATCH --partition=ialab              # Partición donde correr el trabajo
+#SBATCH --partition=ialab         # Partición: varía según tu pertenencia (ialab, cenia o general)
 #SBATCH --nodelist=<node>              # Nodo donde correr el trabajo
 #SBATCH --output=slurm/logs/%x_%j.log  # Nombre del output (%x=nombre del trabajo, %j=ID del trabajo)
 #SBATCH --time=8:00:00                 # Tiempo limite del trabajo. Importante definirlo para no

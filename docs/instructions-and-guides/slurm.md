@@ -174,9 +174,9 @@ Cuando corres un script con `sbatch`, e.g. `sbatch script.sh`, debes indicar los
 #SBATCH --cpus-per-task=1
 
 # Partición, account y cola
-#SBATCH --partition=ialab-low
-#SBATCH --account=default-account
-#SBATCH --qos=regular
+#SBATCH --partition=ialab         # Partición: varía según tu pertenencia (ialab, cenia o general)
+#SBATCH --account=ialab           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=regular-ialab       # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 
 # (Opcional) reporte de rendimiento por correo al terminar
 #SENDJOBREPORT
@@ -184,6 +184,9 @@ Cuando corres un script con `sbatch`, e.g. `sbatch script.sh`, debes indicar los
 python main.py
 echo "Finished with job $SLURM_JOBID"
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 <a id="Backfill-callback"></a>
 !!! tip "Pide solo el tiempo que necesitas: Backfill"
     SLURM usa **Backfill**: cuando hay recursos libres mientras otros trabajos esperan,

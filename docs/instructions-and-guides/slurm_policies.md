@@ -12,22 +12,32 @@ Las particiones son la forma en que se agrupan los nodos del clúster de acuerdo
 
 En el clúster se han definido las siguientes particiones:
 
-| **Partición**      | **Nodos**                                 |
-| ------------------ | ----------------------------------------- |
-| `ialab-high`       | antuco, llaima                            |
-| `ialab-low`        | ahsoka, hydra, scylla, ventress, yodaxico |
-| `ialab-high-unlimit` | antuco, llaima                            |
-| `ialab-low-unlimit`  | ahsoka, hydra, scylla, ventress, yodaxico |
+| **Partición**   | **Nodos**                                         | **Accounts permitidos** | **QoS permitidos**          |
+| --------------- | ------------------------------------------------- | ----------------------- | --------------------------- |
+| `ialab`         | hydra, scylla, ventress, yodaxico                 | `ialab`                 | `regular-ialab`             |
+| `ialab-unlimit` | hydra, scylla, ventress, yodaxico                 | `ialab`                 | `debug-ialab`, `long-ialab` |
+| `cenia`         | antuco, llaima                                    | `cenia`                 | `regular-cenia`             |
+| `cenia-unlimit` | antuco, llaima                                    | `cenia`                 | `debug-cenia`, `long-cenia` |
+| `general`       | antuco, hydra, llaima, scylla, ventress, yodaxico | `default-account`       | `regular-all`               |
 
-Las particiones `ialab-high` e `ialab-low` poseen límites de recursos definidos para controlar la cantidad de CPU y memoria que puede utilizar un trabajo en función de las GPUs solicitadas.
+Los nodos hydra, scylla, ventress y yodaxico son propiedad de IALab, y los nodos antuco y llaima son propiedad de CENIA. Los usuarios de cada entidad tienen acceso preferente a sus propios nodos. Esto no impide usar nodos de otra propiedad si hay recursos disponibles y no hay usuarios de esa entidad esperando cómputo; sin embargo, si un usuario IALab está usando un nodo CENIA y llega un trabajo de un usuario CENIA, Slurm dará prioridad al trabajo del usuario CENIA y re-encolará el otro trabajo.
 
-Las particiones `ialab-high-unlimit` e `ialab-low-unlimit` están destinadas a trabajos que requieren una mayor cantidad de recursos y, por lo tanto, no poseen los mismos límites máximos de CPU y memoria establecidos en sus respectivas particiones limitadas.
+Las particiones `ialab`, `cenia` y `general` poseen límites de recursos definidos para controlar la cantidad de CPU y memoria que puede utilizar un trabajo en función de las GPUs solicitadas.
+
+Las particiones `ialab-unlimit` y `cenia-unlimit` están destinadas a trabajos que requieren una mayor cantidad de recursos y, por lo tanto, no poseen los mismos límites máximos de CPU y memoria establecidos en sus respectivas particiones limitadas.
+
+En todas las particiones se reservan 4 CPU y 24 GB de memoria de cada nodo para el sistema.
 
 ### Relación entre GPUs, CPU y memoria
 
 En las particiones con límites definidos, la cantidad de GPUs solicitadas por un trabajo determina también la cantidad de CPU y memoria que este podrá utilizar de acuerdo con la configuración de la partición.
 
-Por ejemplo, en `ialab-low`, donde se establecen 4 CPU y 20 GB de memoria por GPU, un trabajo que solicite 2 GPUs podrá disponer de hasta 8 CPU y 40 GB de memoria, siempre respetando los límites máximos definidos para el nodo.
+| **Partición**        | **Memoria por GPU** | **CPU por GPU** | **Máx. memoria por nodo** | **Máx. CPU por nodo** |
+| -------------------- | ------------------- | --------------- | ------------------------- | --------------------- |
+| `ialab`, `general`   | 20 GB               | 4               | 80 GB                     | 16                    |
+| `cenia`              | 111 GB              | 15              | 444 GB                    | 60                    |
+
+Por ejemplo, en `ialab`, donde se establecen 4 CPU y 20 GB de memoria por GPU, un trabajo que solicite 2 GPUs podrá disponer de hasta 8 CPU y 40 GB de memoria, siempre respetando los límites máximos definidos para el nodo.
 
 Por este motivo, la cantidad de GPUs solicitadas por un trabajo no debe considerarse únicamente como un límite de aceleradores, ya que también afecta la cantidad de CPU y memoria que puede utilizar.
 
@@ -39,34 +49,61 @@ Cada QoS define parámetros como el tiempo máximo de ejecución, la cantidad de
 
 En el clúster se han definido las siguientes colas de trabajo:
 
-| **QoS**   | **Límite<br>de tiempo** | **Máx. GPUs<br>por job** | **Máx. jobs<br>simultáneos** | **Máx.<br>submits** | **Particiones**                       | **Prioridad** | **Preempt** |
-| --------- | ----------------------- | ------------------------ | ---------------------------- | ------------------- | ------------------------------------- | ------------- | -------- |
-| `debug`   | 1 hora                  | 4                        | 1                            | 4                   | `ialab-low-unlimit`<br>`ialab-high-unlimit` | Alta        | No |
-| `regular` | 24 horas                | 4                        | 4                            | 32                  | `ialab-low`<br>`ialab-high`             | Media       | No |
-| `long` | 120 horas                | Sin límite                        | 1                            | 4                  | `ialab-low-unlimit`<br>`ialab-high-unlimit` | Media       | Si |
+| **QoS**         | **Límite<br>de tiempo** | **Máx. GPUs<br>por job** | **Máx. jobs<br>simultáneos** | **Máx.<br>submits** | **Particiones** | **Prioridad** | **Preemptable por**  |
+| --------------- | ----------------------- | ------------------------ | ---------------------------- | ------------------- | --------------- | ------------- | -------------------- |
+| `debug-ialab`   | 1 hora                  | Sin límite               | 1                            | 4                   | `ialab-unlimit` | Alta          | Ninguna              |
+| `regular-ialab` | 24 horas                | 4                        | 4                            | 32                  | `ialab`         | Media         | Ninguna              |
+| `long-ialab`    | 120 horas               | Sin límite               | 1                            | 4                   | `ialab-unlimit` | Media         | `debug-ialab`        |
+| `debug-cenia`   | 1 hora                  | Sin límite               | 1                            | 4                   | `cenia-unlimit` | Alta          | Ninguna              |
+| `regular-cenia` | 24 horas                | 4                        | 4                            | 32                  | `cenia`         | Media         | Ninguna              |
+| `long-cenia`    | 120 horas               | Sin límite               | 1                            | 4                   | `cenia-unlimit` | Media         | `debug-cenia`        |
+| `regular-all`   | 24 horas                | 4                        | 4                            | 16                  | `general`       | Baja          | Todas las anteriores |
+| `reserved`      | Configurable            | Sin límite               | Sin límite                   | Configurable        | Cualquiera      | Alta          | Ninguna              |
 
-**NOTA:** La cola de trabajo `long` es **preempteable**. Esto significa que cualquier job que se encuentre en esta cola, puede ser puesto en pausa únicamente por jobs de la cola `debug`, esta pausa hace `REQUEUE` de los jobs, lo que significa que empezarán de 0, por lo que es importante que puedan programar sus jobs con checkpoints para evitar perder progreso. Sin embargo, los jobs que corran en esta partición tienen una protección de 2 horas antes de poder ser elegibles de preemption.
+**NOTA:** Las colas de trabajo `long-ialab`, `long-cenia` y `regular-all` son **preempteables**. Esto significa que los jobs de `long-ialab` pueden ser puestos en pausa únicamente por jobs de `debug-ialab`, los de `long-cenia` únicamente por jobs de `debug-cenia`, y los de `regular-all` por jobs de cualquiera de las demás colas. Esta pausa hace `REQUEUE` de los jobs, lo que significa que empezarán de 0, por lo que es importante que puedan programar sus jobs con checkpoints para evitar perder progreso. Sin embargo, los jobs que corran en estas colas tienen una protección de 2 horas antes de poder ser elegibles de preemption, la cual se vuelve a aplicar cada vez que un job re-encolado vuelve a ejecutarse.
 
+**NOTA:** La cola de trabajo `reserved` no está asignada por defecto a ningún usuario ni account. Esta se utiliza en casos donde se requiera reservar uno o más nodos completos mediante las [Reservations](https://slurm.schedmd.com/reservations.html) de Slurm, y su acceso es gestionado por el equipo de administración según las necesidades de los usuarios.
+
+### Uso de nodos de otra entidad (sobrecupo)
+
+Cada entidad tiene acceso preferente a sus propios nodos, pero cuando hay recursos libres en los nodos de otra entidad puedes usarlos "en sobrecupo". A cambio, tu trabajo puede ser desalojado (re-encolado) si llega un usuario de la entidad dueña.
+
+| **Tu afiliación** | **Nodos propios**<br>(uso preferente) | **Nodos en sobrecupo**<br>(si están libres) | **Partición / QoS para sobrecupo** | **¿Pueden desalojarte?** |
+| ----------------- | ------------------------------------- | ------------------------------------------- | ---------------------------------- | ------------------------ |
+| IALab             | hydra, scylla, ventress, yodaxico     | antuco, llaima                              | `general` / `regular-all`          | Sí, cualquier trabajo de otra QoS (tras 2 h de protección) |
+| CENIA             | antuco, llaima                        | hydra, scylla, ventress, yodaxico           | `general` / `regular-all`          | Sí, cualquier trabajo de otra QoS (tras 2 h de protección) |
+| Otra afiliación   | —                                     | Todos                                       | `general` / `regular-all`          | Sí, cualquier trabajo de otra QoS (tras 2 h de protección) |
+
+**Ejemplo:** eres de IALab y los nodos IALab están llenos, pero `llaima` tiene GPUs libres. Envías tu trabajo con `--partition=general --qos=regular-all` y empieza a correr en `llaima`. Tres horas después, un usuario CENIA envía un trabajo con `regular-cenia`: Slurm re-encola el tuyo, que volverá a empezar desde 0 cuando haya espacio.
+
+!!! tip "Usa checkpoints"
+    Como un trabajo en sobrecupo puede reiniciarse desde 0, guarda checkpoints periódicos para no perder progreso.
 
 ## Accounts
 
 En Slurm, los accounts permiten asociar los trabajos a una cuenta determinada para efectos de administración, seguimiento y aplicación de políticas de uso de recursos.
 
-En el clúster, todos los usuarios pertenecen al account `default-account`. Por lo tanto, este debe ser especificado al momento de enviar los trabajos.
+En el clúster, cada usuario pertenece a un account según su afiliación, y este debe ser especificado al momento de enviar los trabajos:
+
+| **Afiliación**            | **Account**       |
+| ------------------------- | ----------------- |
+| IALab                     | `ialab`           |
+| CENIA                     | `cenia`           |
+| Ninguna de las anteriores | `default-account` |
 
 Para trabajos enviados mediante scripts, se debe indicar el account utilizando la directiva `#SBATCH`:
 
 ```bash
-#SBATCH --account=default-account
+#SBATCH --account=ialab
 ```
 
 En el caso de utilizar `srun` directamente, se debe especificar mediante el parámetro correspondiente:
 
 ```bash
-srun --account=default-account ...
+srun --account=ialab ...
 ```
 
-Se recomienda incorporar esta configuración en todos los trabajos para asegurar que Slurm pueda asociarlos correctamente al account correspondiente.
+Reemplaza `ialab` por `cenia` o `default-account` según corresponda. Se recomienda incorporar esta configuración en todos los trabajos para asegurar que Slurm pueda asociarlos correctamente al account correspondiente.
 
 ## Priorización de trabajos
 
@@ -114,7 +151,7 @@ Se establece inicialmente un peso de:
 PriorityWeightAge = 1000
 ```
 
-El factor comenzará a tener una mayor influencia a medida que el trabajo acumule tiempo de espera, especialmente después de períodos prolongados en estado `PENDING`.
+El factor comenzará a aumentar la prioridad del trabajo cuando este lleve más de 1 día en estado `PENDING`.
 
 ### Factor de tamaño del job (Job Size Factor)
 
@@ -122,7 +159,7 @@ El factor de tamaño considera la cantidad de recursos solicitados por un trabaj
 
 En la política definida para el clúster, se busca otorgar una mayor prioridad relativa a los trabajos que requieren una menor cantidad de recursos.
 
-Esto permite favorecer la ejecución de trabajos pequeños, particularmente aquellos asociados a la cola `debug`. De esta forma, trabajos que requieren pocos recursos pueden entrar y finalizar rápidamente sin tener que esperar necesariamente a que exista suficiente capacidad disponible para trabajos de mayor tamaño.
+Esto permite favorecer la ejecución de trabajos pequeños, particularmente aquellos asociados a las colas `debug-ialab` y `debug-cenia`. De esta forma, trabajos que requieren pocos recursos pueden entrar y finalizar rápidamente sin tener que esperar necesariamente a que exista suficiente capacidad disponible para trabajos de mayor tamaño.
 
 Este factor posee un peso de:
 
@@ -194,8 +231,9 @@ Cada QoS posee una prioridad determinada de acuerdo con las necesidades que busc
 
 En esta política:
 
-* `debug` posee una prioridad superior.
-* `regular` posee una prioridad inferior.
+* `debug-ialab`, `debug-cenia` y `reserved` poseen una prioridad alta.
+* `regular-ialab`, `regular-cenia`, `long-ialab` y `long-cenia` poseen una prioridad media.
+* `regular-all` posee una prioridad baja.
 
 Por este motivo, los usuarios deben seleccionar la cola que mejor se adapte a las características de su trabajo.
 
@@ -213,4 +251,4 @@ Debido a su elevado peso, la QoS seleccionada constituye actualmente el factor c
 
 En caso de requerir una cantidad de recursos superior a los límites establecidos para las colas o particiones disponibles, se deberá consultar el procedimiento correspondiente para la [Solicitud de Recursos Adicionales](../additional_resources.md).
 
-La administración del clúster revisará la solicitud de acuerdo con las necesidades del trabajo y la disponibilidad de recursos, de ser aceptada, se enviarán los pasos para ocupar la reserva de recursos.
+La administración del clúster revisará la solicitud de acuerdo con las necesidades del trabajo y la disponibilidad de recursos, de ser aceptada, la reserva se asignará mediante las [Reservations](https://slurm.schedmd.com/reservations.html) de Slurm y se enviarán los pasos para ocupar la reserva de recursos. Puedes consultar las reservas vigentes y durante cuánto tiempo estarán reservados los nodos con `scontrol show reservation`.

@@ -23,9 +23,9 @@ Usa un script como el siguiente para lanzar el servidor. Está disponible en la 
 #SBATCH --ntasks=1                     # Correr una sola tarea
 #SBATCH --cpus-per-task=4              # Número de CPUs (threads) para el notebook
 #SBATCH --mem=8gb                      # Memoria reservada para el trabajo
-#SBATCH --partition=ialab-low          # Partición donde correr el trabajo
-#SBATCH --account=default-account      # Account del clúster
-#SBATCH --qos=regular                  # Cola de trabajo del clúster (puede ser regular o debug, según necesidad)
+#SBATCH --partition=ialab         # Partición: varía según tu pertenencia (ialab, cenia o general)
+#SBATCH --account=ialab           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=regular-ialab       # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 #SBATCH --nodelist=<node>              # Nodo donde correr el trabajo
 #SBATCH --output=slurm/logs/%x_%j.log  # Nombre del output (%x=nombre del trabajo, %j=ID del trabajo)
 #SBATCH --time=8:00:00                 # Tiempo limite del trabajo. Importante definirlo para no
@@ -53,6 +53,9 @@ jupyter notebook --no-browser --ip="*" --port=${PORT}
 echo "Trabajo $SLURM_JOBID finalizado"
 date
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 Antes de enviarlo, reemplaza los valores entre `<>`:
 
