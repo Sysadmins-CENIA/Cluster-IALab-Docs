@@ -13,9 +13,9 @@ El clúster está compuesto por dos tipos de nodos:
 
 | Nodo | Propiedad | Cores | RAM | GPU |
 |------|-----------|-------|-----|-----|
-| Hydra | IALab | 40 | 256 GB | 8× TITAN 24 GB |
-| Scylla | IALab | 40 | 256 GB | 4× 1080Ti 11 GB + 3× 2080Ti 11 GB |
-| Yodaxico | IALab | 40 | 192 GB | 8× 1080Ti 11 GB |
-| Ventress | IALab | 40 | 256 GB | 8× 2080Ti 8 GB |
+| Hydra | IALab | 40 | 256 GB | 6× TITAN 24 GB |
+| Scylla | IALab | 40 | 256 GB | 4× 1080 Ti 11 GB + 3× 2080 Ti 11 GB |
+| Yodaxico | IALab | 40 | 192 GB | 8× 1080 Ti 11 GB |
+| Ventress | IALab | 40 | 256 GB | 8× 2080 SUPER 8 GB |
 | Llaima | CENIA | 128 | 962 GB | 8× A40 48 GB |
 | Antuco | CENIA | 128 | 512 GB | 2× Instinct MI210 64 GB (AMD) |
