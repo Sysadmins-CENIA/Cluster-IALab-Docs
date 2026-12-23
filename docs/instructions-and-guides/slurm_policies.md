@@ -91,6 +91,8 @@ En el clúster, cada usuario pertenece a un account según su afiliación, y est
 | CENIA                     | `cenia`           |
 | Ninguna de las anteriores | `default-account` |
 
+**NOTA: Todos los usuarios del clúster de base están vinculados a `default-account` de modo que puedan utilizar la partición `general`.**
+
 Para trabajos enviados mediante scripts, se debe indicar el account utilizando la directiva `#SBATCH`:
 
 ```bash
