@@ -9,10 +9,13 @@ El asistente se usa **dentro de un trabajo de SLURM**, no directamente en Kraken
 **1. Abre una sesión.** Desde Kraken, abre una sesión interactiva acotada:
 
 ```bash
-srun --account=default-account --partition=ialab-low --qos=regular \
+srun --account=ialab --partition=ialab --qos=regular-ialab \
      --time=02:00:00 --cpus-per-task=2 --mem=8G \
      --comment="Sesión con asistente para <tu proyecto>" --pty bash
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 Cuando la sesión se abra (el prompt cambia al nombre del nodo), inicia el asistente:
 
@@ -22,7 +25,7 @@ claude
 
 Si usas VS Code, conéctalo a un nodo de cómputo como se explica en la [FAQ](../faq.md) y abre el asistente directamente en esa terminal. Si ya estás en un nodo, no abras otro `srun`: los comandos se ejecutan directamente ahí.
 
-En `ialab-low`, los 4 CPU y 20 GB por GPU que menciona [Políticas de SLURM](slurm_policies.md) son **valores por defecto**: una sesión sin GPU funciona si pides `--cpus-per-task` y `--mem` explícitamente (máximo 80 GB por nodo).
+En `ialab`, los 4 CPU y 20 GB por GPU que menciona [Políticas de SLURM](slurm_policies.md) son **valores por defecto**: una sesión sin GPU funciona si pides `--cpus-per-task` y `--mem` explícitamente (máximo 80 GB por nodo).
 
 **2. No pidas GPU para la sesión** si solo vas a escribir código, revisar logs o preparar scripts. Si necesitas probar algo con GPU, cierra la sesión (`exit`) y abre una nueva con `--gres=gpu:1`; no mantengas dos sesiones a la vez.
 

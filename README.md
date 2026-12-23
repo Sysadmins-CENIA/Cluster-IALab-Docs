@@ -1,6 +1,6 @@
-# Clúster IALab — Documentación Oficial CENIA
+# Clúster IALab — Documentación Oficial
 
-Bienvenido al repositorio oficial de documentación del **Clúster IALab de CENIA**.
+Bienvenido al repositorio oficial de documentación del **Clúster IALab**.
 
 Este repositorio centraliza la información general, guías de uso, buenas prácticas y recursos asociados al uso del clúster para investigación, desarrollo y ejecución de cargas de trabajo de inteligencia artificial y cómputo de alto rendimiento.
 
@@ -57,10 +57,3 @@ El clúster es un recurso compartido para investigación y desarrollo. Se espera
 - Eviten sobreconsumo innecesario
 - Reporten problemas técnicos oportunamente
 
----
-
-## 🏛️ CENIA
-
-Centro Nacional de Inteligencia Artificial — Chile
-
-https://cenia.cl

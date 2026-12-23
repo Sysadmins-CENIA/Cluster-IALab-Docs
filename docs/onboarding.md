@@ -4,7 +4,8 @@
 
 Para obtener acceso al clúster IALab debes completar el siguiente formulario de registro:
 
-[Formulario de Registro](https://bit.ly/registroClusterIALab){ .md-button }
+[Formulario de Registro (pertenencia IALab)](https://forms.gle/ai7YemA3mGjrNG3r7){ .md-button }
+[Formulario de Registro (pertenencia CENIA)](https://forms.gle/4EBHgjneacJcb52aA){ .md-button }
 
 Una vez procesada tu solicitud, recibirás tu usuario para acceder al cluster.
 

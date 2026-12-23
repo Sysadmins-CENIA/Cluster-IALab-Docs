@@ -54,8 +54,9 @@ Para recibir por correo un resumen de rendimiento **cada vez que termine un trab
 #SBATCH --mem=8G
 #SBATCH --time=01:00:00
 #SBATCH --comment="Prueba de diagnóstico HIP/ROCm"
-#SBATCH --partition=ialab-high-unlimit
-#SBATCH --qos=debug
+#SBATCH --partition=cenia-unlimit # Partición: varía según tu pertenencia (ialab, cenia o general)
+#SBATCH --account=cenia           # Account: varía según tu pertenencia (ialab, cenia o default-account)
+#SBATCH --qos=debug-cenia         # QoS: varía según tu pertenencia (ej. regular-ialab, regular-cenia o regular-all)
 #SBATCH --nodelist=antuco
 #SBATCH --gres=gpu:1
 #SBATCH --output="resultado_%j.log"
@@ -64,6 +65,9 @@ Para recibir por correo un resumen de rendimiento **cada vez que termine un trab
 
 python train.py
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu pertenencia (IALab, CENIA u otra). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 Para `sbatch`, `#SENDJOBREPORT` es un comentario, así que no cambia en nada la ejecución de tu trabajo. Al terminar, el clúster la busca en tu script y, si la encuentra, te envía el reporte.
 
@@ -114,7 +118,7 @@ El **día 1 de cada mes, cerca de las 08:00**, cada usuario que tuvo trabajos du
 | GPUs ociosas | Reservaste al menos 2 horas de GPU con menos del 10% de actividad, y eso fue al menos el 5% de tu uso de GPU | No pedir `--gres=gpu` si el trabajo no la usa |
 | Sin memoria (OOM) | Algún trabajo murió por quedarse sin RAM | Aumentar `--mem` o revisar si tu código acumula memoria |
 | Límite del clúster | Algún trabajo se cortó por llegar al tiempo máximo permitido | Guardar *checkpoints* para retomarlo |
-| Fallos | Más del 30% de tus trabajos terminó con error (si lanzaste 5 o más) | Revisar `serror <jobid>` y probar primero con un trabajo corto (QoS `debug`) |
+| Fallos | Más del 30% de tus trabajos terminó con error (si lanzaste 5 o más) | Revisar `serror <jobid>` y probar primero con un trabajo corto (QoS `debug-ialab` o `debug-cenia`) |
 
 **Cómo se calcula:**
 

@@ -1,6 +1,6 @@
 # Solicitudes de Recursos Adicionales
 
-Esta página reúne las solicitudes especiales disponibles para investigadores de CENIA que requieran recursos adicionales del cluster IALab, ya sea de cómputo o de almacenamiento.
+Esta página reúne las solicitudes especiales disponibles para investigadores de CENIA que requieran recursos adicionales de los nodos CENIA, ya sea de cómputo o de almacenamiento.
 
 ---
 
@@ -23,7 +23,7 @@ Esta solicitud aplica a cualquier [almacenamiento](./storage.md) del clúster.
 **[Formulario de Solicitud Excepcional de Espacio](https://forms.gle/Pfo9LUD6566trFb69)**
 
 ### Alcance
-Esta solicitud es válida para espacio adicional en los distintos nodos del cluster de IA de CENIA, incluyendo tanto los nodos del **IALAB** como el resto de los nodos del cluster.
+Esta solicitud es válida para espacio adicional en los distintos nodos CENIA.
 
 ### Consideraciones
 * La solicitud debe incluir una justificación técnica del volumen de datos y su relación con el proyecto (ej. tamaño de datasets, checkpoints, resultados intermedios).
